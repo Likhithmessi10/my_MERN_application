@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/auth.routes.js";
 import profileRoutes from "./routes/profile.routes.js";
+import taskRoutes from "./routes/task.routes.js";
 
 dotenv.config();
 
@@ -18,6 +19,7 @@ app.use(express.json());
 // routes
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1", profileRoutes);
+app.use("/api/v1/tasks", taskRoutes);
 
 // test route
 app.get("/", (req, res) => {
