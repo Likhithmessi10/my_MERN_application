@@ -2,17 +2,22 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import authRoutes from "./routes/auth.routes.js";
 
 dotenv.config();
 
 connectDB();
 
-const app = express();
+const app = express();   // ✅ FIRST create app
 
+// middlewares
 app.use(cors());
-
 app.use(express.json());
 
+// routes
+app.use("/api/v1/auth", authRoutes);
+
+// test route
 app.get("/", (req, res) => {
   res.json({ message: "API running 🚀" });
 });
