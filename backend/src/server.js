@@ -18,8 +18,8 @@ app.use(express.json());
 
 // routes
 app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1", profileRoutes);
 app.use("/api/v1/tasks", taskRoutes);
+app.use("/api/v1/profile", profileRoutes);
 
 // test route
 app.get("/", (req, res) => {
