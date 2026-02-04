@@ -1,0 +1,15 @@
+# node
+node_modules
+.env
+
+# build
+dist
+build
+.next
+
+# logs
+logs
+*.log
+
+# OS
+.DS_Store
