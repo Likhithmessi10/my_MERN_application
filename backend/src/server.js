@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/auth.routes.js";
+import profileRoutes from "./routes/profile.routes.js";
 
 dotenv.config();
 
@@ -16,6 +17,7 @@ app.use(express.json());
 
 // routes
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1", profileRoutes);
 
 // test route
 app.get("/", (req, res) => {
